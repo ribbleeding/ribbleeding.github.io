@@ -8,61 +8,57 @@
     <style>
         * { -webkit-font-smoothing: antialiased; box-sizing: border-box; }
         :root { 
-            --glass-bg: rgba(13, 13, 13, 0.9); 
-            --glass-border: rgba(255, 255, 255, 0.05); 
+            --glass-bg: rgba(17, 17, 17, 0.85); 
+            --glass-border: rgba(255, 255, 255, 0.08); 
             --accent-white: #ffffff;
-            --muted-text: rgba(255, 255, 255, 0.4);
+            --muted-text: rgba(255, 255, 255, 0.5);
         }
 
         body {
             margin: 0; padding: 0; min-height: 100vh;
             display: flex; justify-content: center; align-items: center;
-            font-family: 'Onest', sans-serif; background: #000;
+            font-family: 'Onest', sans-serif; background: #050505;
             overflow: hidden; perspective: 1200px;
         }
 
-        /* الخلفية المتحركة */
+        /* خلفية بديلة ثابتة وفخمة */
         body::before {
             content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: url('https://cdn.discordapp.com/attachments/1470125415724089399/1499802140711977060/8485d46004dce09f72fcdfb0dc828de9.gif?ex=69f8c217&is=69f77097&hm=0025eb10654c619e927df729ff9619d93d9678781625cdacd70f6277e86eb506&') no-repeat center center fixed;
-            background-size: cover; filter: brightness(0.2); z-index: -1;
+            background: linear-gradient(45deg, #000000, #1a1a1a);
+            z-index: -1;
         }
 
         .card {
             background: var(--glass-bg);
-            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border); border-radius: 25px;
-            padding: 30px; width: 380px; text-align: center;
-            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+            padding: 40px 30px; width: 380px; text-align: center;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
             transform-style: preserve-3d; transition: transform 0.1s ease-out;
         }
 
         .avatar {
-            width: 100px; height: 100px; border-radius: 50%;
-            margin-bottom: 15px; display: inline-block;
-            background: url('https://cdn.discordapp.com/attachments/1470125415724089399/1500608235118526584/b0d4459d8ca51781dd92e680de49bb87.jpg?ex=69f90dd3&is=69f7bc53&hm=f5271e1b9bba2b14d2265120953b9e81c8899ccc8587042008ccfe88f0414879&') no-repeat center center;
-            background-size: cover; border: 2px solid rgba(255,255,255,0.1);
+            width: 110px; height: 110px; border-radius: 50%;
+            margin-bottom: 20px; display: inline-block;
+            /* استبدل الرابط اللي تحت بصورة ثابتة أو اتركها كدائرة أنيقة */
+            background: #222 url('https://img.icons8.com/ios-filled/100/ffffff/user-male-circle.png') no-repeat center center;
+            background-size: cover; border: 2px solid var(--glass-border);
         }
 
-        .username { font-size: 32px; color: var(--accent-white); letter-spacing: 6px; margin: 10px 0; font-weight: 600; text-transform: lowercase; }
-        .quote { color: var(--muted-text); font-size: 10px; letter-spacing: 1px; line-height: 1.6; margin-bottom: 20px; text-transform: lowercase; }
+        .username { font-size: 34px; color: var(--accent-white); letter-spacing: 8px; margin: 10px 0; font-weight: 600; text-transform: lowercase; }
+        .quote { color: var(--muted-text); font-size: 11px; letter-spacing: 1px; line-height: 1.6; margin-bottom: 25px; text-transform: lowercase; }
 
-        .social-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; }
-        .social-links img { width: 24px; height: 24px; opacity: 0.5; transition: 0.3s; filter: brightness(0) invert(1); }
-        .social-links img:hover { opacity: 1; transform: translateY(-3px); }
+        .social-links { display: flex; justify-content: center; gap: 25px; margin-bottom: 25px; }
+        .social-links img { width: 28px; height: 28px; opacity: 0.7; transition: 0.3s; filter: brightness(0) invert(1); }
+        .social-links img:hover { opacity: 1; transform: translateY(-5px); }
 
-        .player-container { width: 100%; text-align: left; padding: 15px; background: rgba(255, 255, 255, 0.03); border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); }
-        .track-name { color: var(--accent-white); font-size: 11px; font-weight: 600; margin-bottom: 10px; opacity: 0.8; display: flex; justify-content: space-between; }
-        .progress-area { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; cursor: pointer; }
-        .progress-bar { height: 100%; width: 0%; background: #fff; border-radius: 10px; position: relative; }
+        .player-container { width: 100%; text-align: left; padding: 20px; background: rgba(255, 255, 255, 0.04); border-radius: 18px; border: 1px solid rgba(255,255,255,0.06); }
+        .track-name { color: var(--accent-white); font-size: 12px; font-weight: 600; margin-bottom: 12px; opacity: 0.9; display: flex; justify-content: space-between; }
+        .progress-area { width: 100%; height: 5px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; overflow: hidden; }
+        .progress-bar { height: 100%; width: 0%; background: #fff; box-shadow: 0 0 10px #fff; }
         
-        .volume-control { margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; }
-        .volume-slider { width: 80px; height: 3px; accent-color: #fff; cursor: pointer; }
-
-        /* للتصفح من الموبايل */
-        @media (max-width: 480px) {
-            .card { width: 90%; padding: 20px; }
-        }
+        .volume-control { margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .volume-slider { width: 100px; height: 4px; accent-color: #fff; cursor: pointer; opacity: 0.6; }
     </style>
 </head>
 <body>
@@ -80,7 +76,7 @@
 
         <div class="player-container">
             <div class="track-name"><span>now playing: fancy</span> <span id="currentTime">0:00</span></div>
-            <div class="progress-area" id="progressArea">
+            <div class="progress-area">
                 <div class="progress-bar" id="progressBar"></div>
             </div>
             <div class="volume-control">
@@ -91,7 +87,7 @@
     </div>
 
     <audio id="mainAudio" loop>
-        <source src="https://cdn.discordapp.com/attachments/1499345845617950812/1500625767808237689/2muchmotion_-_Fancy_SPOTISAVER.mp3?ex=69f91e27&is=69f7cca7&hm=177d2e0abd1bede3967f4ec8318db325a621fdf2147d0c2e4aa8d18b0f50db10&" type="audio/mpeg">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
     </audio>
 
     <script>
@@ -100,27 +96,20 @@
         const progressBar = document.getElementById('progressBar');
         const volumeSlider = document.getElementById('volumeSlider');
 
-        // العنوان المتحرك
-        let titles = ["kil | profile", "enjoy the music", "coding the future"];
-        let i = 0;
-        setInterval(() => { document.title = titles[i]; i = (i + 1) % titles.length; }, 2000);
-
-        // تشغيل الموسيقى عند أول ضغطة
         document.body.addEventListener('click', () => { audio.play(); }, { once: true });
 
-        // تحديث الوقت والبار
         audio.ontimeupdate = (e) => {
             const { currentTime, duration } = e.target;
-            let percent = (currentTime / duration) * 100;
-            progressBar.style.width = `${percent}%`;
-            let min = Math.floor(currentTime / 60);
-            let sec = Math.floor(currentTime % 60);
-            document.getElementById('currentTime').innerText = `${min}:${sec < 10 ? '0' : ''}${sec}`;
+            if (duration) {
+                progressBar.style.width = `${(currentTime / duration) * 100}%`;
+                let min = Math.floor(currentTime / 60);
+                let sec = Math.floor(currentTime % 60);
+                document.getElementById('currentTime').innerText = `${min}:${sec < 10 ? '0' : ''}${sec}`;
+            }
         };
 
         volumeSlider.oninput = (e) => { audio.volume = e.target.value; };
 
-        // تأثير الـ 3D
         document.onmousemove = (e) => {
             let x = (window.innerWidth / 2 - e.clientX) / 20;
             let y = (window.innerHeight / 2 - e.clientY) / 20;
